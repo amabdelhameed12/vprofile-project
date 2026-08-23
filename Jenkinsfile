@@ -6,7 +6,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   labels:
-    jenkins-agent: vprofile
+    jenkins-agent: vprofile-ci
 spec:
   containers:
   - name: maven
@@ -88,7 +88,10 @@ spec:
             cleanWs()
         }
         success {
-            echo "CI Pipeline Completed Successfully. Docker Image pushed to Docker Hub."
+            // تشغيل وظيفة الـ CD تلقائياً وتمرير رقم البناء لها
+            build job: 'vprofile-cd-pipeline', parameters: [
+                string(name: 'IMAGE_TAG', value: "${BUILD_NUMBER}")
+            ], wait: false
         }
     }
 }
