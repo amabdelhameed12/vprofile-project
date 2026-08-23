@@ -10,7 +10,7 @@ metadata:
 spec:
   containers:
   - name: kubectl
-    image: bitnami/kubectl:latest
+    image: dtzar/helm-kubectl:latest
     command: ['cat']
     tty: true
     resources:
@@ -21,15 +21,19 @@ spec:
         }
     }
     parameters {
-        string(name: 'IMAGE_TAG', defaultValue: 'latest', description: 'Docker Image Tag to Deploy')
+        string(name: 'IMAGE_TAG', defaultValue: 'latest', description: 'Docker Image Tag')
     }
     stages {
         stage('Deploy Rolling Update') {
             steps {
                 container('kubectl') {
                     sh """
-                    echo "Deploying vproapp with image tag: ${params.IMAGE_TAG}"
-                    kubectl set image deployment/vproapp vproapp=ahmed17793/vprofileapp:${params.IMAGE_TAG} -n default
+                    TAG="${params.IMAGE_TAG}"
+                    if [ -z "\$TAG" ] || [ "\$TAG" = "latest" ]; then
+                        TAG="${BUILD_NUMBER}"
+                    fi
+                    echo "Deploying vproapp with image tag: \${TAG}"
+                    kubectl set image deployment/vproapp vproapp=ahmed17793/vprofileapp:\${TAG} -n default
                     kubectl rollout status deployment/vproapp -n default --timeout=180s
                     """
                 }
@@ -38,7 +42,7 @@ spec:
     }
     post {
         success {
-            echo "Rolling Update Completed Successfully for tag: ${params.IMAGE_TAG}!"
+            echo "Rolling Update Completed Successfully!"
         }
     }
 }
