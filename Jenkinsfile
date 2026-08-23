@@ -84,11 +84,8 @@ spec:
         }
     }
     post {
-        always {
-            cleanWs()
-        }
         success {
-            // تشغيل وظيفة الـ CD تلقائياً وتمرير رقم البناء لها
+            echo "CI Pipeline Completed Successfully. Triggering CD Pipeline..."
             build job: 'vprofile-cd-pipeline', parameters: [
                 string(name: 'IMAGE_TAG', value: "${BUILD_NUMBER}")
             ], wait: false
