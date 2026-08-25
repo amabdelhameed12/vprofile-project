@@ -37,6 +37,10 @@ spec:
     volumeMounts:
     - name: docker-config
       mountPath: /kaniko/.docker
+  - name: git-tools
+    image: alpine/git:latest
+    command: ['cat']
+    tty: true
   volumes:
   - name: m2-cache
     hostPath:
@@ -57,6 +61,7 @@ spec:
                 checkout scm
             }
         }
+        
         stage('Test & Build WAR') {
             steps {
                 container('maven') {
@@ -69,26 +74,49 @@ spec:
                 }
             }
         }
+        
         stage('Build & Push Docker Image') {
             steps {
                 container('kaniko') {
                     sh """
-                    /kaniko/executor \
-                      --context=dir://${WORKSPACE} \
-                      --dockerfile=Dockerfile \
-                      --destination=ahmed17793/vprofileapp:${BUILD_NUMBER} \
+                    /kaniko/executor \\
+                      --context=dir://\${WORKSPACE} \\
+                      --dockerfile=Dockerfile \\
+                      --destination=ahmed17793/vprofileapp:\${BUILD_NUMBER} \\
                       --destination=ahmed17793/vprofileapp:latest
                     """
+                }
+            }
+        }
+
+        stage('Update GitOps Repo') {
+            steps {
+                container('git-tools') {
+                    withCredentials([usernamePassword(credentialsId: 'github-credentials', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_TOKEN')]) {
+                        sh """
+                        git config --global user.email "jenkins@ci-cd.com"
+                        git config --global user.name "jenkins-bot"
+
+                        git clone https://\${GIT_USER}:\${GIT_TOKEN}@github.com/amabdelhameed12/vprofile-k8s-gitops.git gitops-repo
+                        cd gitops-repo
+
+                        sed -i "s|image: ahmed17793/vprofileapp:.*|image: ahmed17793/vprofileapp:\${BUILD_NUMBER}|g" deployment.yaml
+
+                        git add deployment.yaml
+                        git commit -m "chore(ci): update image tag to \${BUILD_NUMBER} [skip ci]"
+                        git push origin main
+                        """
+                    }
                 }
             }
         }
     }
     post {
         success {
-            echo "CI Pipeline Completed Successfully. Triggering CD Pipeline..."
-            build job: 'vprofile-cd-pipeline', parameters: [
-                string(name: 'IMAGE_TAG', value: "${BUILD_NUMBER}")
-            ], wait: false
+            echo "CI & GitOps Push Completed Successfully!"
+        }
+        failure {
+            echo "Pipeline Failed!"
         }
     }
 }
