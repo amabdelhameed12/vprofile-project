@@ -101,7 +101,7 @@
                         <div class="media-body">
                             <hr>
                             <h3><strong>Bio</strong></h3>
-                            <p>Lead DevOps Engineer - CI/CD Pipeline & Rolling Update by Ahmed Mahmoud.</p>
+                            <p>Lead DevOps Engineer - CI/CD using GitHub Actions & GitOps with Argo CD by Ahmed Mahmoud.</p>
                             <hr>
                             <h3><strong>Location</strong></h3>
                             <p>Earth</p>
@@ -190,7 +190,7 @@
                     </span>
                     <hr>
                     <div class="post-content">
-                        <p>"VERSION 3.0 - DEPLOYED using ARGO CD "VERSION 2.0 - FULL AUTOMATION BY AHMED MAHMOUD" JENKINS"</p>
+                        <p>"VERSION 4.0 - DEPLOYED USING ARGO CD & GITHUB ACTIONS - FULL AUTOMATION BY AHMED MAHMOUD"</p>
                         <p>The Key to DevOps Success" Collaboration". Collaboration is essential to DevOps,yet how to do it is often unclear with many teams falling back on ineffective conference calls, instant messaging, documents, and SharePoint sites. In this keynote,we will share a vision for a next generation DevOps where collaboration, continuous documentation, and knowledge capture are combined with automation toolchains to enable rapid innovation and deployment.</p>
                     </div>
                     <hr>
