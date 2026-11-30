@@ -2,9 +2,9 @@
 
 CI/CD for a Java web app (Spring MVC, Tomcat) running on Kubernetes. I built three pipelines for the same app:
 
-1. **Jenkins CI/CD** - Jenkins on Kubernetes builds the app, pushes the image and does a rolling update with kubectl
-2. **Jenkins CI + ArgoCD** - Jenkins builds and pushes the image, then updates the GitOps repo and ArgoCD deploys it
-3. **GitHub Actions CI + ArgoCD** - same idea but the CI part runs on GitHub Actions
+1. Jenkins CI/CD - Jenkins on Kubernetes builds the app, pushes the image and does a rolling update with kubectl
+2. Jenkins CI + ArgoCD - Jenkins builds and pushes the image, then updates the GitOps repo and ArgoCD deploys it
+3. GitHub Actions CI + ArgoCD - same idea but the CI part runs on GitHub Actions
 
 GitOps repo (watched by ArgoCD): [vprofile-k8s-gitops](https://github.com/amabdelhameed12/vprofile-k8s-gitops)
 
