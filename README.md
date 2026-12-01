@@ -51,7 +51,11 @@ flowchart LR
 - Kaniko push failed with the remote layer cache flag, removed it
 - The CD pod needed a kubectl image that actually has kubectl in the path (switched to `dtzar/helm-kubectl`)
 
-You can see the pipelines actually ran in the GitOps repo history, the image tag commits come from `jenkins-bot` and `github-actions[bot]`.
+It took 22 failed builds before the Jenkins pipeline went green, here's the build history:
+
+<img src="screenshots/jenkins-build-history.jpg" width="320">
+
+You can also see the pipelines actually ran in the GitOps repo history, the image tag commits come from `jenkins-bot` and `github-actions[bot]`.
 
 ## Other folders
 
